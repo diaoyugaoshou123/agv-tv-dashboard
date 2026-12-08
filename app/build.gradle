@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.agv.dashboard'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.agv.dashboard"
+        minSdk 21          // Android 5.0，覆盖绝大多数智能电视/电视盒子
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // 在线打包服务通常只需要 assembleRelease
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // 不依赖任何第三方库，纯原生 WebView，保证在线打包一次成功
+}

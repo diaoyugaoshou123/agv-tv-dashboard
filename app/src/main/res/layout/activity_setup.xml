@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#0d1b2a"
+    android:padding="48dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="选择本电视显示的区域"
+        android:textColor="#e0e1dd"
+        android:textSize="36sp"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="用遥控器方向键选择，按确认键进入"
+        android:textColor="#8ecae6"
+        android:textSize="20sp"
+        android:layout_marginBottom="36dp" />
+
+    <Button
+        android:id="@+id/btn_b3"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        android:textSize="24sp" />
+
+    <Button
+        android:id="@+id/btn_b4"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        android:textSize="24sp" />
+
+    <Button
+        android:id="@+id/btn_c3"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        android:textSize="24sp" />
+
+    <Button
+        android:id="@+id/btn_c4"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
+        android:textSize="24sp" />
+
+    <Button
+        android:id="@+id/btn_c5"
+        android:layout_width="520dp"
+        android:layout_height="wrap_content"
+        android:textSize="24sp" />
+</LinearLayout>
