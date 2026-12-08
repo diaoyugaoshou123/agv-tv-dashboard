@@ -27,6 +27,12 @@ android {
     }
 }
 
+repositories {
+    google()
+    mavenCentral()
+}
+
 dependencies {
     // 不依赖任何第三方库，纯原生 WebView，保证在线打包一次成功
 }
+
