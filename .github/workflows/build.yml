@@ -18,11 +18,15 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: 设置 Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: 安装构建工具
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: 配置 Android SDK（用系统预装，不下载）
+        run: |
+          SDK=/usr/local/lib/android/sdk
+          echo "ANDROID_HOME=$SDK" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$SDK" >> $GITHUB_ENV
+          echo "sdk.dir=$SDK" > local.properties
+          echo "SDK path: $SDK"
+          ls "$SDK/platforms" | head -20 || true
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
 
       - name: 安装 Gradle 8.5
         uses: gradle/actions/setup-gradle@v3
@@ -30,9 +34,7 @@ jobs:
           gradle-version: '8.5'
 
       - name: 编译 Release APK
-        run: |
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
-          gradle assembleRelease --no-daemon
+        run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: 上传 APK
         uses: actions/upload-artifact@v4
